@@ -1,4 +1,8 @@
 -- 178. Rank Scores
+-- Difficulty: Medium | Dialect: mySQL
+-- Concepts: window_functions, DENSE_RANK()
+-- Link: https://leetcode.com/problems/rank-scores/description/
+
 
 -- DESCRIPTION 
 /* A table consisting of ids with corresponding scores must be ordered by
@@ -20,13 +24,12 @@ Each row of this table contains the score of a game. Score is a floating point v
 
 -- SOLUTION
 
-SELECT score, dense_rank() OVER (
+SELECT score, DENSE_RANK() OVER (
     ORDER BY score DESC
     ) AS `rank`
 FROM scores;
 
 -- EXPLANATION 
-/* The above solution demonstrates the use of dense_rank() to eliminate gaps in the ranks and 
-to assign the same rank to equal scores . As opposed to the standard rank() function, dense_rank() doesn't
-skips gaps, and ensures that the next consecutive integer value is represented. To ensure that the scores are
-ranked in descending order, we use the order by clause along with the desc keyword. */
+/* DENSE_RANK() gives tied scores the same rank while keeping the next rank consecutive.
+Unlike RANK(), which leaves gaps in ranks, DENSE_RANK() goes to the next consecutive integer after a tie. 
+To ensure that the scores are ranked in descending order, we used the ORDER BY by clause along with the DESC keyword. */
