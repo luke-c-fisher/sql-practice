@@ -1,5 +1,5 @@
 # LeetCode Solutions 
-SQL solutions and explanations for related to advanced topics like window functions, CTEs, and self-joins. 
+SQL solutions and explanations for leetCode questions featuring advanced SQL topics like window functions, CTEs, and self-joins. 
 
 ## Skills Demonstrated
 - SQL: self-joins, window functions, CTEs, date functions
