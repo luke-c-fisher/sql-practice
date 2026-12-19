@@ -31,9 +31,9 @@ SQL solutions and explanations for leetCode questions featuring advanced SQL top
 
 # [1321]. [Restaurant Growth]
 
-**Difficulty:** medium
-**Concepts:** self-joins, date functions 
-**Link:** [URL]( https://leetcode.com/problems/restaurant-growth/?envType=problem-list-v2&envId=0uwh6gig)
+- **Difficulty:** medium
+- **Concepts:** self-joins, date functions 
+- **Link:** [URL]( https://leetcode.com/problems/restaurant-growth/?envType=problem-list-v2&envId=0uwh6gig)
 
 ## Problem Summary
 
@@ -41,6 +41,7 @@ A restaurant owner is considering an expansion. They need to use revenue data to
 
 ## Data table
 
+```
 Table: Customer
 
 +---------------+---------+
@@ -51,7 +52,7 @@ Table: Customer
 | visited_on    | date    |
 | amount        | int     |
 +---------------+---------+
-
+```
 customer_id and visited_on are the primary keys for this table.
 
 ## Approach
