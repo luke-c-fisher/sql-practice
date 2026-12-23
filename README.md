@@ -1,5 +1,5 @@
 # LeetCode Solutions 
-SQL solutions and explanations for leetCode questions featuring advanced SQL topics like window functions, CTEs, and self-joins. 
+SQL solutions and explanations for LeetCode questions featuring advanced SQL topics like window functions, CTEs, and self-joins. 
 
 ## Skills Demonstrated
 - SQL: self-joins, window functions, CTEs, date functions
@@ -29,7 +29,7 @@ SQL solutions and explanations for leetCode questions featuring advanced SQL top
 
 # Per-Problem Template
 
-# [1321]. [Restaurant Growth]
+# 1321. Restaurant Growth
 
 - **Difficulty:** medium
 - **Concepts:** self-joins, date functions 
@@ -37,7 +37,7 @@ SQL solutions and explanations for leetCode questions featuring advanced SQL top
 
 ## Problem Summary
 
-A restaurant owner is considering an expansion. They need to use revenue data to calculate a moving average and sum from customer sales in a 7 day time frame. Assuming at least one sale per day, build a query to calculate this moving sum and average. 
+A restaurant owner is considering an expansion. They need to use revenue data to calculate a moving average and sum from customer sales in a 7-day time frame. Assuming at least one sale per day, build a query to calculate this moving sum and average. 
 
 ## Data table
 
@@ -76,11 +76,11 @@ ORDER BY a.visited_on;
 ## Query Breakdown
 
 1. **SELECT a.visited_on, SUM(amount) AS amount,
-ROUND((SUM(amount)/7),2) AS average_amount:** Calculate the total sum and average for the sale data, using visited_on from table a for dates. 
+ROUND((SUM(amount)/7),2) AS average_amount:** Calculate the total sum and average for the sales data, using visited_on from table a for dates. 
 2. **FROM (SELECT DISTINCT visited_on FROM Customer) a JOIN Customer b:** Get distinct 'anchor' dates from table a to ensure no duplicate sales are counted, inflating the sum and average for each day. Table b represents the rest of the data, including customer information and sales. 
-3. **ON DATEDIFF(a.visited_on, b.visited_on) BETWEEN 0 AND 6:** On clause that serves as the center of the query, allowing a comparison in DATEDIFF() that takes the 'anchor' dates in table a and compares them against data in table b over a 7 day period. 
+3. **ON DATEDIFF(a.visited_on, b.visited_on) BETWEEN 0 AND 6:** ON clause that serves as the center of the query, allowing a comparison in DATEDIFF() that takes the 'anchor' dates in table a and compares them against data in table b over a 7-day period. 
 4. **GROUP BY a.visited_on** Ensures that the dates featured in the result are not duplicates.
-5. **HAVING COUNT(DISTINCT b.visited_on) = 7** Ensures that 7 days precede the dates returned by table b, upholding the correct time frame established in the join clause.
+5. **HAVING COUNT(DISTINCT b.visited_on) = 7** Keeps anchor dates whose window contains 7 distinct days.
 6. **ORDER BY a.visited_on** Sorts dates to be in ascending order.  
 
 ## Worked Example
